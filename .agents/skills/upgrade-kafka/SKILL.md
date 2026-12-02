@@ -19,6 +19,7 @@ This skill is written for any coding agent. "Run a command" means use your shell
 6. **Be explicit about sources.** Every document, page, release note, KIP, file or command output you rely on for a finding or decision is logged as a source (URL or path, section, date read). The user must be able to read it themselves. Never rely on memory for version-specific facts; fetch the source. If a source could not be read, log that too.
 7. **Do not invent.** If something is unknown or unverified, say so and ask. Do not fill the guide with generic checklist items that were not done.
 8. **Resumable.** Keep the decision log current at all times. On start, if a log for this upgrade already exists, read it and continue from the recorded phase instead of starting over.
+9. **Guides are self-contained.** An upgrade guide is sent to operators on its own, outside this repository, so it must not link to anything in the repository (other guides, the README, source files, docs): such links break. Link only to external upstream documentation. Name other guides by their tag, and put what the reader needs (config examples, commands, versions) in the guide itself.
 
 ## Files this skill uses
 
