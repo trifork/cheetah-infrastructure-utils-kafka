@@ -124,7 +124,6 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
-          prerelease: true
           tag_name: ${{ steps.get-version.outputs.version }}-RC.${{ github.run_number }}
           files: |
             image-checksum.txt
