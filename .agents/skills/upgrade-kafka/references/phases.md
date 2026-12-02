@@ -118,6 +118,7 @@ Order matters: development-infrastructure first, then gitops.
    - If shared manifests or scripts are needed, put them in the same version folder and link them.
    - Add the row to the guides table in `docs/upgrade-guides/README.md` (columns: Guide, From, To, Notes; newest first).
    - Match the tone and structure of existing guides. No redundant information; link to upstream docs instead of copying them.
+   - No links to anything in this repository (other guides, README, source files): the guide is sent out on its own and such links break. Link only to external upstream documentation, refer to other guides by tag, and inline what the reader needs. Before showing the guide, check it: every `](` link target must be an external URL. (The guides table in `docs/upgrade-guides/README.md` is the index and may link to the guides.)
 4. Show the user the generated files. Do not commit.
 
 ## Phase 9 - Release and post-release

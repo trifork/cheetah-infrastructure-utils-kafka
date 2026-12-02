@@ -10,6 +10,7 @@ Content rules:
 - Audience: people operating a Cheetah cluster. Write steps they must perform and facts they must know.
 - Only the final state: describe the released target version, not failed attempts.
 - No redundant information: do not repeat what the linked upstream docs already say; link to them.
+- Self-contained: the guide is sent out on its own, so it must not link to anything in this repository (other guides, the README, source files). Link only to external upstream docs, name other guides by tag, and inline what the reader needs (config, commands).
 - Do not include steps for triggering snapshot, release candidate or release workflows.
 - "Tests performed by Trifork" lists only tests that were actually performed.
 - Use the same tone as the existing guides: short imperative steps, bold lead-ins, code blocks for config.
@@ -18,7 +19,7 @@ Content rules:
 # Upgrade from <from-tag> to <to-tag>
 
 <!-- (optional) Superseded banner. Only on a guide that has been replaced by a patch release:
-> **Superseded - do not use <trifork-version>.** Use [<replacement-tag>](<replacement-tag>.md) instead, which <one-line reason>. This guide is kept for archive purposes only.
+> **Superseded - do not use <trifork-version>.** Use the guide for `<replacement-tag>` instead, which <one-line reason>. This guide is kept for archive purposes only.
 -->
 
 <!-- One short paragraph: what moves in this hop (Strimzi / Kafka / Trifork image) and whether this is a straight rolling upgrade or involves CRD / operator changes. -->
@@ -32,8 +33,8 @@ Content rules:
 <!-- (optional) Why this exact version, e.g. when a patch release replaced an earlier one. -->
 **Why <to-version> and not <excluded-version>:** <reason visible to users>.
 
-<!-- (optional) Multi-hop context: link the previous guide if this one must not be started before it. -->
-Do not start this guide until you have finished [<previous-guide>](<previous-guide>.md).
+<!-- (optional) Multi-hop context: name the previous guide by tag (no link) if this one must not be started before it. -->
+Do not start this guide until you have finished the upgrade to `<previous-guide-tag>`.
 
 Starting state should be:
 
