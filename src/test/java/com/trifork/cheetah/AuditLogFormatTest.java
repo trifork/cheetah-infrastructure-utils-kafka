@@ -157,6 +157,9 @@ class AuditLogFormatTest {
     private String run(Authorizer authorizer, Function<Authorizer, Object> call) {
         events.clear();
         StringBuilder out = new StringBuilder("  decision: " + call.apply(authorizer));
+        if (events.isEmpty()) {
+            fail("Expected audit events on '" + AUDIT_LOGGER + "' from " + authorizer.getClass().getSimpleName());
+        }
         for (LogEvent event : events) {
             String line = event.getMessage().getFormattedMessage();
             out.append("\n  ").append(event.getLevel()).append(' ').append(line, 0, Math.max(line.indexOf(RULE), 0));
