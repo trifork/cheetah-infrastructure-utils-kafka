@@ -162,7 +162,8 @@ class AuditLogFormatTest {
         }
         for (LogEvent event : events) {
             String line = event.getMessage().getFormattedMessage();
-            out.append("\n  ").append(event.getLevel()).append(' ').append(line, 0, Math.max(line.indexOf(RULE), 0));
+            int ruleIndex = line.indexOf(RULE);
+            out.append("\n  ").append(event.getLevel()).append(' ').append(line, 0, ruleIndex < 0 ? line.length() : ruleIndex);
         }
         events.clear();
         return out.toString();
